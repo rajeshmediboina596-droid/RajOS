@@ -21,16 +21,17 @@ verified.
   records the verified development environment.
 - [`docs/learning-notes/phase-1-linux-source.md`](docs/learning-notes/phase-1-linux-source.md)
   records the selected Linux source and configuration.
+- [`docs/learning-notes/phase-2-kernel-build.md`](docs/learning-notes/phase-2-kernel-build.md)
+  records the first kernel build.
 
 ## Current status
 
-**Phase 1 complete.** The development environment is ready, Linux v6.18.66
-has been checked out, and the x86_64 default configuration is saved. The
-kernel has not yet been compiled; no QEMU boot, driver, ARM64 build, or
-physical-hardware result has been verified.
+**Phase 2 complete.** Linux v6.18.66 compiled successfully with the saved
+x86_64 configuration. The resulting kernel has not yet been booted; no
+driver, ARM64 build, or physical-hardware result has been verified.
 
-The next step is Phase 2: review the configuration and compile the kernel
-with conservative parallelism.
+The next step is Phase 3: prepare a minimal initramfs and attempt a QEMU
+boot, recording the exact command and console output.
 
 ## Learning and safety principles
 
@@ -70,10 +71,13 @@ RAJOS/
 ├── configs/
 │   └── kernel/
 │       └── x86_64_defconfig
+├── logs/
+│   └── kernel-v6.18.66-x86_64-build.log
 └── docs/
     └── learning-notes/
         ├── phase-0-environment.md
-        └── phase-1-linux-source.md
+        ├── phase-1-linux-source.md
+        └── phase-2-kernel-build.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and

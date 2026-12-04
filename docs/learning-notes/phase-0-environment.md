@@ -12,6 +12,7 @@
 | WSL kernel | 6.18.33.1-1 |
 | Installed Linux account | `rajos` |
 | Host memory | 7.4 GiB |
+| WSL memory visible during build | 3.5 GiB |
 | Host C: free space after source checkout | 61.3 GiB |
 | GCC | 13.3.0 |
 | GNU Make | 4.3 |
@@ -23,10 +24,11 @@ than under `/mnt/c`; building large source trees on the Windows-mounted
 filesystem can be substantially slower. The project checkout remains on
 Windows at `C:\projectss\RajOS`.
 
-The host has less than 8 GiB of RAM, so use low build parallelism (`-j2`)
-and avoid running multiple large builds simultaneously. The observed free
-disk space exceeds the blueprint's 40 GiB target, but should be rechecked
-before later build milestones.
+The host has less than 8 GiB of RAM, and WSL reported 3.5 GiB total while
+the kernel was compiling. Use low build parallelism (`-j2`) and avoid
+running multiple large builds simultaneously. The observed free disk space
+exceeds the blueprint's 40 GiB target, but should be rechecked before later
+build milestones.
 
 ## Installed packages
 
