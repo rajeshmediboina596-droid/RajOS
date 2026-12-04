@@ -23,15 +23,18 @@ verified.
   records the selected Linux source and configuration.
 - [`docs/learning-notes/phase-2-kernel-build.md`](docs/learning-notes/phase-2-kernel-build.md)
   records the first kernel build.
+- [`docs/learning-notes/phase-3-qemu-boot.md`](docs/learning-notes/phase-3-qemu-boot.md)
+  records the first QEMU boot.
 
 ## Current status
 
-**Phase 2 complete.** Linux v6.18.66 compiled successfully with the saved
-x86_64 configuration. The resulting kernel has not yet been booted; no
-driver, ARM64 build, or physical-hardware result has been verified.
+**Phase 3 complete.** Linux v6.18.66 compiled and booted in QEMU using a
+minimal BusyBox initramfs. `/init` reported the running kernel version and
+powered down cleanly. The Buildroot shell, drivers, ARM64 build, and
+physical-hardware results remain unverified.
 
-The next step is Phase 3: prepare a minimal initramfs and attempt a QEMU
-boot, recording the exact command and console output.
+The next step is Phase 4: build a minimal Buildroot system and boot it to a
+usable shell in QEMU.
 
 ## Learning and safety principles
 
@@ -69,15 +72,22 @@ RAJOS/
 ├── README.md
 ├── .gitignore
 ├── configs/
-│   └── kernel/
-│       └── x86_64_defconfig
+│   ├── kernel/
+│   │   └── x86_64_defconfig
+│   └── qemu/
+│       └── init
 ├── logs/
-│   └── kernel-v6.18.66-x86_64-build.log
+│   ├── kernel-v6.18.66-x86_64-build.log
+│   └── qemu-v6.18.66-initramfs-boot.log
+├── scripts/
+│   ├── build-initramfs.sh
+│   └── qemu-boot.sh
 └── docs/
     └── learning-notes/
         ├── phase-0-environment.md
         ├── phase-1-linux-source.md
-        └── phase-2-kernel-build.md
+        ├── phase-2-kernel-build.md
+        └── phase-3-qemu-boot.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and

@@ -1,0 +1,5 @@
+*.md text eol=lf
+*.log text eol=lf
+*.sh text eol=lf
+configs/kernel/*.defconfig text eol=lf
+configs/qemu/init text eol=lf

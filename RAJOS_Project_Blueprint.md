@@ -778,7 +778,7 @@ Update this section as work progresses.
 -   [x] Git repository initialized
 -   [x] Linux source version selected
 -   [x] First x86_64 kernel compiled
--   [ ] Kernel booted in QEMU
+-   [x] Kernel booted in QEMU
 -   [ ] Minimal Buildroot system built
 -   [ ] RAJOS shell booted
 -   [ ] First kernel module loaded and tested
@@ -790,10 +790,11 @@ Update this section as work progresses.
 -   [ ] Vendor kernel build reproduced
 -   [ ] Portfolio documentation and demo completed
 
-**Current status:** Phase 2 complete. Ubuntu 24.04 under WSL2 is
-configured, Linux v6.18.66 is checked out, the x86_64 configuration is
-saved, and the kernel compiled successfully. It has not yet been booted
-in QEMU. No driver or physical-hardware milestone is complete.
+**Current status:** Phase 3 complete. Ubuntu 24.04 under WSL2 is
+configured, Linux v6.18.66 is checked out and compiled, and the kernel
+booted in QEMU with a minimal BusyBox initramfs. The test init process
+reported the kernel version and powered down. The Buildroot shell,
+drivers, and physical-hardware milestones remain incomplete.
 
 **Guiding principle:** Learn every layer, build in small steps, test
 every change, and be able to explain the result without AI.

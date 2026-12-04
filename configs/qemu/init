@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+
+echo "[RAJOS] initramfs reached /init"
+echo "[RAJOS] kernel version: $(uname -r)"
+echo "[RAJOS] initramfs smoke test passed"
+
+poweroff -f
