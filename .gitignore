@@ -1,0 +1,33 @@
+# Downloaded upstream source and generated build output
+/third_party/linux/
+/third_party/buildroot/
+/output/
+/build/
+/downloads/
+
+# Linux kernel and external-module build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.symvers
+Module.symvers
+modules.order
+.tmp_versions/
+.*.cmd
+
+# Generated kernel and Device Tree images
+/vmlinux
+/System.map
+/arch/*/boot/bzImage
+/arch/*/boot/Image
+/arch/*/boot/zImage
+*.dtb
+*.dtbo
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
