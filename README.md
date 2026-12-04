@@ -25,16 +25,17 @@ verified.
   records the first kernel build.
 - [`docs/learning-notes/phase-3-qemu-boot.md`](docs/learning-notes/phase-3-qemu-boot.md)
   records the first QEMU boot.
+- [`docs/learning-notes/phase-4-buildroot.md`](docs/learning-notes/phase-4-buildroot.md)
+  records the Buildroot image and shell boot.
 
 ## Current status
 
-**Phase 3 complete.** Linux v6.18.66 compiled and booted in QEMU using a
-minimal BusyBox initramfs. `/init` reported the running kernel version and
-powered down cleanly. The Buildroot shell, drivers, ARM64 build, and
-physical-hardware results remain unverified.
+**Phase 4 complete.** Buildroot 2026.11 produced a BusyBox root filesystem
+and Linux 6.18.66 kernel. QEMU booted the disk image to a root shell, where
+`uname -r` reported `6.18.66`. The kernel module, character device, ARM64
+build, and physical-hardware milestones remain unverified.
 
-The next step is Phase 4: build a minimal Buildroot system and boot it to a
-usable shell in QEMU.
+The next step is Phase 5: build and load the first kernel module in QEMU.
 
 ## Learning and safety principles
 
@@ -72,22 +73,27 @@ RAJOS/
 ├── README.md
 ├── .gitignore
 ├── configs/
+│   ├── buildroot/
+│   │   └── rajos_x86_64_defconfig
 │   ├── kernel/
 │   │   └── x86_64_defconfig
 │   └── qemu/
 │       └── init
 ├── logs/
+│   ├── qemu-v6.18.66-buildroot-shell.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
 ├── scripts/
 │   ├── build-initramfs.sh
+│   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
 └── docs/
     └── learning-notes/
         ├── phase-0-environment.md
         ├── phase-1-linux-source.md
         ├── phase-2-kernel-build.md
-        └── phase-3-qemu-boot.md
+        ├── phase-3-qemu-boot.md
+        └── phase-4-buildroot.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and

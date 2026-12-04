@@ -39,6 +39,6 @@ using kernel APIs or code examples.
 
 ## Current phase
 
-The repository is at Phase 0. First confirm the development environment,
-available resources, and tool versions. Do not mark later milestones
-complete without reproducible evidence.
+Phases 0 through 4 are complete; Phase 5 is next. Use the blueprint and
+phase notes as the source of truth, and do not mark a milestone complete
+without reproducible evidence.

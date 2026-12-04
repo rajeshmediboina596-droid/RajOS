@@ -779,8 +779,8 @@ Update this section as work progresses.
 -   [x] Linux source version selected
 -   [x] First x86_64 kernel compiled
 -   [x] Kernel booted in QEMU
--   [ ] Minimal Buildroot system built
--   [ ] RAJOS shell booted
+-   [x] Minimal Buildroot system built
+-   [x] RAJOS shell booted
 -   [ ] First kernel module loaded and tested
 -   [ ] Character device driver implemented and tested
 -   [ ] Kernel customization documented and tested
@@ -790,11 +790,12 @@ Update this section as work progresses.
 -   [ ] Vendor kernel build reproduced
 -   [ ] Portfolio documentation and demo completed
 
-**Current status:** Phase 3 complete. Ubuntu 24.04 under WSL2 is
-configured, Linux v6.18.66 is checked out and compiled, and the kernel
-booted in QEMU with a minimal BusyBox initramfs. The test init process
-reported the kernel version and powered down. The Buildroot shell,
-drivers, and physical-hardware milestones remain incomplete.
+**Current status:** Phase 4 complete. Ubuntu 24.04 under WSL2 is
+configured, Linux v6.18.66 is checked out and compiled, and Buildroot
+2026.11 produced a BusyBox root filesystem with an interactive root shell.
+QEMU booted the image with networking disabled, and the shell reported
+kernel version 6.18.66. Kernel modules, ARM64, and physical-hardware
+milestones remain incomplete.
 
 **Guiding principle:** Learn every layer, build in small steps, test
 every change, and be able to explain the result without AI.
