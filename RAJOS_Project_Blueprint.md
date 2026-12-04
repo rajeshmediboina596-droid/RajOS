@@ -774,9 +774,9 @@ they can change.
 
 Update this section as work progresses.
 
--   [ ] Development environment confirmed
--   [ ] Git repository initialized
--   [ ] Linux source version selected
+-   [x] Development environment confirmed
+-   [x] Git repository initialized
+-   [x] Linux source version selected
 -   [ ] First x86_64 kernel compiled
 -   [ ] Kernel booted in QEMU
 -   [ ] Minimal Buildroot system built
@@ -790,8 +790,10 @@ Update this section as work progresses.
 -   [ ] Vendor kernel build reproduced
 -   [ ] Portfolio documentation and demo completed
 
-**Current status:** Planning --- no build or hardware milestone should
-be marked complete until verified.
+**Current status:** Phase 1 complete. Ubuntu 24.04 under WSL2 is
+configured, Linux v6.18.66 is checked out, and the x86_64 default
+configuration is saved. The kernel has not yet been compiled or booted.
+No driver or physical-hardware milestone is complete.
 
 **Guiding principle:** Learn every layer, build in small steps, test
 every change, and be able to explain the result without AI.

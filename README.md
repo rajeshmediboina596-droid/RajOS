@@ -17,16 +17,20 @@ verified.
   scope, learning roadmap, safety guidance, and milestone checklist.
 - [`CLAUDE.md`](CLAUDE.md) describes the learning-first workflow expected
   from AI assistants working in this repository.
+- [`docs/learning-notes/phase-0-environment.md`](docs/learning-notes/phase-0-environment.md)
+  records the verified development environment.
+- [`docs/learning-notes/phase-1-linux-source.md`](docs/learning-notes/phase-1-linux-source.md)
+  records the selected Linux source and configuration.
 
 ## Current status
 
-**Planning / Phase 0.** No kernel build, QEMU boot, driver, ARM64 build, or
-physical-hardware result has been verified yet. Milestones will be marked
-complete only when there is reproducible evidence.
+**Phase 1 complete.** The development environment is ready, Linux v6.18.66
+has been checked out, and the x86_64 default configuration is saved. The
+kernel has not yet been compiled; no QEMU boot, driver, ARM64 build, or
+physical-hardware result has been verified.
 
-The next step is to confirm the Linux development environment, available
-memory and disk space, and the required toolchain before selecting a Linux
-source version.
+The next step is Phase 2: review the configuration and compile the kernel
+with conservative parallelism.
 
 ## Learning and safety principles
 
@@ -62,7 +66,14 @@ RAJOS/
 ├── CLAUDE.md
 ├── RAJOS_Project_Blueprint.md
 ├── README.md
-└── .gitignore
+├── .gitignore
+├── configs/
+│   └── kernel/
+│       └── x86_64_defconfig
+└── docs/
+    └── learning-notes/
+        ├── phase-0-environment.md
+        └── phase-1-linux-source.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and
