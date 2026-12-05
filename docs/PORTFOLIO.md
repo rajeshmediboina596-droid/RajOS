@@ -1,4 +1,4 @@
-# Portfolio summary and demo outline
+# Portfolio summary and demo video
 
 ## Project summary
 
@@ -27,10 +27,19 @@ revision label and current V0.3 hardware downloads do not establish the
 revision of a physical board. No bootloader was built and no hardware was
 flashed.
 
-## Short demo recording outline
+## Recorded demo video
 
-This is a recording plan, not a video file. Record a 2–3 minute screen
-capture only after confirming the commands work on the recording machine.
+[Download the 58-second RAJOS QEMU demo](media/rajos-qemu-demo.mp4).
+This silent terminal-style video uses serial output captured during a live
+Buildroot/QEMU session, plus the committed module and ARM64 test logs. It is
+not a GUI screen capture or narrated recording. The content is deliberately
+limited to observed results and calls out that the Axon artifacts were not
+booted on hardware.
+
+## Optional narrated screen-recording outline
+
+For a future narrated screen recording, confirm the commands work on the
+recording machine and retain the same explicit hardware limitations.
 
 1. **Project and architecture (20–30 seconds):** show the README, the
    architecture diagram, and the tested x86_64 QEMU path.
@@ -45,5 +54,5 @@ capture only after confirming the commands work on the recording machine.
    that the Axon artifacts were not booted on hardware.
 
 Do not show credentials, private paths, or claims of physical-board
-validation. The console logs in `logs/` are test evidence; they are not a
-substitute for recording a live demonstration.
+validation. The committed MP4 is a silent text rendering of the live QEMU
+serial session and recorded test evidence; it is not raw GUI screen capture.

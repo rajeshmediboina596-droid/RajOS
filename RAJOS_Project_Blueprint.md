@@ -792,10 +792,13 @@ Update this section as work progresses.
 -   [x] Vendor Axon profile built with a tracked Clang compatibility patch
 -   [x] Portfolio README, architecture, build/boot, troubleshooting, and
     resume-ready documentation completed
--   [ ] Short demo video recorded
+-   [x] Short silent terminal-style demo video exported from QEMU serial
+    output and recorded test evidence (not a GUI screen capture)
 
-**Current status:** Phase 12 documentation and reproducibility work is
-complete; the short demo video remains unrecorded. The supported build is
+**Current status:** Phase 12 documentation, reproducibility work, and the
+short demo video are complete. The 58-second silent terminal-style video
+uses a live QEMU serial capture and recorded test evidence; it is not a GUI
+screen capture or physical-hardware demonstration. The supported build is
 documented in `docs/BUILD_AND_BOOT.md`, with architecture and troubleshooting
 guides linked from `README.md`. Ubuntu 24.04 under WSL2 is configured,
 Linux v6.18.66 is checked out and compiled, and Buildroot

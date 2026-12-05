@@ -10,9 +10,10 @@ a kernel written from scratch or a production-ready distribution.
 
 ## Status
 
-The Phase 12 documentation and reproducibility work is complete. The short
-demo video is **not recorded**; a truthful recording outline is available
-in [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md).
+The Phase 12 documentation and reproducibility work is complete. A
+[58-second demo video](docs/media/rajos-qemu-demo.mp4) is available; it is
+a silent terminal-style rendering of a live QEMU serial session and
+recorded test evidence, not a GUI screen capture.
 
 | Area | Verified result |
 | --- | --- |
@@ -70,7 +71,8 @@ results are linked below.
 | --- | --- |
 | [`docs/BUILD_AND_BOOT.md`](docs/BUILD_AND_BOOT.md) | End-to-end Buildroot build, QEMU boot, and optional ARM64 workflow. |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Common build, module, QEMU, and board-scope issues. |
-| [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md) | Resume-ready project description and demo recording outline. |
+| [`docs/media/rajos-qemu-demo.mp4`](docs/media/rajos-qemu-demo.mp4) | Silent 58-second terminal-style demo assembled from a live QEMU serial capture and recorded test logs. |
+| [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md) | Resume-ready project description, demo details, and optional narrated recording outline. |
 | [`RAJOS_Project_Blueprint.md`](RAJOS_Project_Blueprint.md) | Scope, roadmap, safety guidance, and phase status. |
 | [`CLAUDE.md`](CLAUDE.md) | Learning-first assistant workflow. |
 | [`docs/learning-notes/`](docs/learning-notes/) | Phase-by-phase commands, concepts, results, and limitations. |

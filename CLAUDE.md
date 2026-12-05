@@ -41,6 +41,7 @@ using kernel APIs or code examples.
 
 Phases 0 through 11 are complete. Phase 12's README, architecture,
 reproduction, troubleshooting, and portfolio documentation are complete;
-the short demo video remains unrecorded. Use the blueprint and phase notes
-as the source of truth, and do not mark a milestone complete without
-reproducible evidence.
+a silent terminal-style demo video was exported from the live QEMU serial
+session and recorded test logs. It is not a GUI screen capture. Use the
+blueprint and phase notes as the source of truth, and do not mark a
+milestone complete without reproducible evidence.
