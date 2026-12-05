@@ -1,0 +1,58 @@
+Linux source: <HOME>/src/linux-arm64
+Linux version: 6.18.66
+Architecture: arm64
+Cross-compiler: aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Cross-compiler prefix: aarch64-linux-gnu-
+Build jobs: 4
+
+== Configure arm64_defconfig ==
+make: Entering directory '<HOME>/src/linux-arm64'
+make[1]: Entering directory '<HOME>/build-linux-arm64'
+  GEN     Makefile
+*** Default configuration is based on 'defconfig'
+#
+# No change to .config
+#
+make[1]: Leaving directory '<HOME>/build-linux-arm64'
+make: Leaving directory '<HOME>/src/linux-arm64'
+
+== Build Image and device trees ==
+make: Entering directory '<HOME>/src/linux-arm64'
+make[1]: Entering directory '<HOME>/build-linux-arm64'
+  GEN     Makefile
+  UPD     include/generated/compile.h
+  CALL    <HOME>/src/linux-arm64/scripts/checksyscalls.sh
+  CC      init/version.o
+  AR      init/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make[1]: Leaving directory '<HOME>/build-linux-arm64'
+make: Leaving directory '<HOME>/src/linux-arm64'
+
+== Verified outputs ==
+<HOME>/build-linux-arm64/arch/arm64/boot/Image:                                        Linux kernel ARM64 boot executable Image, little-endian, 4K pages
+<HOME>/build-linux-arm64/vmlinux:                                                      ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), statically linked, BuildID[sha1]=6f34f9ba43e435cb41bc1f045c50c26f2a894a91, with debug_info, not stripped
+<HOME>/build-linux-arm64/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dtb: Device Tree Blob version 17, size=22180, boot CPU=0, string block size=1168, DT structure block size=20956
+3f07e33ed69fe1c285a7b26e3c72481751307ea1fbfd670d5791b828e76b0ba9  <HOME>/build-linux-arm64/arch/arm64/boot/Image
+Representative DTB: <HOME>/build-linux-arm64/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dtb

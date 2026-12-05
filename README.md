@@ -35,18 +35,21 @@ verified.
   records safe process, memory, concurrency, and syscall-tracing experiments.
 - [`docs/learning-notes/phase-8-kernel-customization.md`](docs/learning-notes/phase-8-kernel-customization.md)
   records the kernel-config export customization and QEMU before/after test.
+- [`docs/learning-notes/phase-9-arm64-cross-compilation.md`](docs/learning-notes/phase-9-arm64-cross-compilation.md)
+  records the AArch64 cross-build and QEMU `virt` boot.
 
 ## Current status
 
-**Phases 7 and 8 complete.** The Linux 6.18.66 Buildroot guest now includes
+**Phases 7–9 complete.** The Linux 6.18.66 Buildroot guest now includes
 `strace` and a user-space experiment that demonstrated process state,
 copy-on-write memory, and mutex-protected threads. QEMU tracing captured
 clone, mmap, wait, and futex syscalls; `/proc/interrupts` was inspected as a
 counter snapshot. Kernel ftrace/debugfs were not enabled, and no core
 scheduler or memory-management code was changed. Phase 8 enables the
 compressed kernel configuration at `/proc/config.gz`; QEMU confirmed the
-file was absent before the change and accessible afterward. ARM64 and
-physical-hardware milestones remain unverified.
+file was absent before the change and accessible afterward. The v6.18.66
+kernel was cross-compiled for AArch64 and booted under QEMU's `virt` machine.
+No physical-board testing has been done.
 
 ## Learning and safety principles
 
@@ -105,18 +108,23 @@ RAJOS/
 │   ├── qemu-v6.18.66-memdev.log
 │   ├── qemu-v6.18.66-kernel-internals.log
 │   ├── qemu-v6.18.66-ikconfig-proc.log
+│   ├── qemu-v6.18.66-arm64.log
+│   ├── kernel-v6.18.66-arm64-build.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
 ├── scripts/
 │   ├── build-initramfs.sh
 │   ├── build-hello-module.sh
 │   ├── build-kernel-internals-demo.sh
+│   ├── build-arm64-kernel.sh
+│   ├── test-arm64-qemu.sh
 │   ├── build-memdev-module.sh
 │   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
 ├── tests/
 │   ├── memdev_test.c
-│   └── kernel_internals_demo.c
+│   ├── kernel_internals_demo.c
+│   └── arm64_qemu_init.c
 └── docs/
     └── learning-notes/
         ├── phase-0-environment.md
@@ -127,7 +135,8 @@ RAJOS/
         ├── phase-5-kernel-module.md
         ├── phase-6-character-device.md
         ├── phase-7-kernel-internals.md
-        └── phase-8-kernel-customization.md
+        ├── phase-8-kernel-customization.md
+        └── phase-9-arm64-cross-compilation.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and
