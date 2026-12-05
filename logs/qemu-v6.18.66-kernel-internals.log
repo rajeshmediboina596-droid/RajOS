@@ -1,0 +1,33 @@
+Sanitized serial excerpt from the Phase 7 QEMU run.
+Guest: Linux 6.18.66, Buildroot x86_64, QEMU TCG, no network.
+
+# uname -r
+6.18.66
+# strace -V
+strace -- version 7.3
+# strace -f -o /tmp/rajos.trace /mnt/internals/kernel_internals_demo
+fork: child pid=<pid>; child waits on a pipe
+Name:   kernel_internal
+State:  S (sleeping)
+PPid:   <pid>
+child: changed its private mapping
+waitpid: child exited; parent mapping is "parent"
+PASS: forked process retained a private copy-on-write mapping
+PASS: mutex-protected counter = 40000
+# grep clone /tmp/rajos.trace | head -n 2
+<pid> clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=<address>) = <pid>
+# grep mmap /tmp/rajos.trace | head -n 2
+<pid> mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = <address>
+<pid> mmap(NULL, 2035056, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = <address>
+# grep wait4 /tmp/rajos.trace | head -n 1
+<pid> wait4(<pid> <unfinished ...>
+# grep futex /tmp/rajos.trace | head -n 2
+<pid> futex(<address>, FUTEX_WAIT_BITSET|FUTEX_CLOCK_REALTIME, 1, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+# head -n 6 /proc/interrupts
+           CPU0
+  0:        137  IO-APIC   2-edge      timer
+  1:          9  IO-APIC   1-edge      i8042
+  4:        864  IO-APIC   4-edge      ttyS0
+  9:          0  IO-APIC   9-fasteoi   acpi
+ 10:         12  IO-APIC  10-fasteoi   virtio1
+reboot: Power down

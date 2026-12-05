@@ -39,6 +39,6 @@ using kernel APIs or code examples.
 
 ## Current phase
 
-Phases 0 through 6 are complete; Phase 7 is next. Use the blueprint and
+Phases 0 through 7 are complete; Phase 8 is next. Use the blueprint and
 phase notes as the source of truth, and do not mark a milestone complete
 without reproducible evidence.

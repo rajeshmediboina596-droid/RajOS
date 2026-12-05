@@ -31,15 +31,18 @@ verified.
   records the first loadable module and QEMU test.
 - [`docs/learning-notes/phase-6-character-device.md`](docs/learning-notes/phase-6-character-device.md)
   records the bounded character device and its user-space tests.
+- [`docs/learning-notes/phase-7-kernel-internals.md`](docs/learning-notes/phase-7-kernel-internals.md)
+  records safe process, memory, concurrency, and syscall-tracing experiments.
 
 ## Current status
 
-**Phase 6 complete.** The Linux 6.18.66 Buildroot system now includes a
-tested, bounded in-memory character device. Its QEMU test verified
-read/write behavior, error handling, capacity limits, and device-node
-cleanup. ARM64 and physical-hardware milestones remain unverified.
-
-The next step is Phase 7: explore kernel internals and debugging.
+**Phase 7 complete.** The Linux 6.18.66 Buildroot guest now includes
+`strace` and a user-space experiment that demonstrated process state,
+copy-on-write memory, and mutex-protected threads. QEMU tracing captured
+clone, mmap, wait, and futex syscalls; `/proc/interrupts` was inspected as a
+counter snapshot. Kernel ftrace/debugfs were not enabled, and no core
+scheduler or memory-management code was changed. ARM64 and physical-hardware
+milestones remain unverified.
 
 ## Learning and safety principles
 
@@ -96,16 +99,19 @@ RAJOS/
 │   ├── qemu-v6.18.66-buildroot-shell.log
 │   ├── qemu-v6.18.66-hello-module.log
 │   ├── qemu-v6.18.66-memdev.log
+│   ├── qemu-v6.18.66-kernel-internals.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
 ├── scripts/
 │   ├── build-initramfs.sh
 │   ├── build-hello-module.sh
+│   ├── build-kernel-internals-demo.sh
 │   ├── build-memdev-module.sh
 │   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
 ├── tests/
-│   └── memdev_test.c
+│   ├── memdev_test.c
+│   └── kernel_internals_demo.c
 └── docs/
     └── learning-notes/
         ├── phase-0-environment.md
@@ -114,7 +120,8 @@ RAJOS/
         ├── phase-3-qemu-boot.md
         ├── phase-4-buildroot.md
         ├── phase-5-kernel-module.md
-        └── phase-6-character-device.md
+        ├── phase-6-character-device.md
+        └── phase-7-kernel-internals.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and

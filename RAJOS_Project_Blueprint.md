@@ -783,6 +783,7 @@ Update this section as work progresses.
 -   [x] RAJOS shell booted
 -   [x] First kernel module loaded and tested
 -   [x] Character device driver implemented and tested
+-   [x] Kernel internals and debugging explored with safe QEMU experiments
 -   [ ] Kernel customization documented and tested
 -   [ ] ARM64 cross-compilation completed
 -   [ ] U-Boot and Device Tree concepts documented
@@ -790,7 +791,7 @@ Update this section as work progresses.
 -   [ ] Vendor kernel build reproduced
 -   [ ] Portfolio documentation and demo completed
 
-**Current status:** Phase 6 complete. Ubuntu 24.04 under WSL2 is
+**Current status:** Phase 7 complete. Ubuntu 24.04 under WSL2 is
 configured, Linux v6.18.66 is checked out and compiled, and Buildroot
 2026.11 produced a BusyBox root filesystem with an interactive root shell.
 The `rajos_hello` module was built against that kernel, loaded and unloaded
@@ -798,8 +799,10 @@ in QEMU, and verified through `/proc/modules` and `dmesg`. See
 `docs/learning-notes/phase-5-kernel-module.md` for the commands and evidence.
 The bounded `rajos_memdev` character device was also tested in QEMU with a
 cross-compiled user-space program. ARM64 and physical-hardware milestones
-remain incomplete; details are in
-`docs/learning-notes/phase-6-character-device.md`.
+remain incomplete. Phase 7 added a fork/copy-on-write and pthread-mutex
+experiment plus `strace` syscall evidence in QEMU; ftrace/debugfs remain
+disabled and no core scheduler or memory-management code was modified. See
+`docs/learning-notes/phase-7-kernel-internals.md` for results and limitations.
 
 **Guiding principle:** Learn every layer, build in small steps, test
 every change, and be able to explain the result without AI.
