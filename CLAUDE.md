@@ -39,6 +39,8 @@ using kernel APIs or code examples.
 
 ## Current phase
 
-Phases 0 through 11 are complete; Phase 12 is next. Use the blueprint and
-phase notes as the source of truth, and do not mark a milestone complete
-without reproducible evidence.
+Phases 0 through 11 are complete. Phase 12's README, architecture,
+reproduction, troubleshooting, and portfolio documentation are complete;
+the short demo video remains unrecorded. Use the blueprint and phase notes
+as the source of truth, and do not mark a milestone complete without
+reproducible evidence.

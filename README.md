@@ -1,175 +1,103 @@
 # RAJOS
 
-RAJOS is a learning-focused, custom Embedded Linux operating system built
-around the upstream Linux kernel and a minimal user space. The goal is to
-understand and demonstrate kernel configuration and builds, QEMU booting,
-Buildroot, safe kernel-module and character-device development, ARM64
-cross-compilation, and board-specific embedded Linux workflows.
+**A learning-focused Embedded Linux project built with Linux, Buildroot,
+and QEMU.**
 
-RAJOS is not a kernel written from scratch or a production-ready
-distribution. Work starts with a generic x86_64 system in QEMU; hardware
-bring-up comes only after the relevant platform and recovery process are
-verified.
+RAJOS documents the full path from kernel configuration and compilation to
+a minimal user space, safe kernel-module experiments, ARM64 cross-builds,
+and vendor-board build research. It uses existing Linux kernels; it is not
+a kernel written from scratch or a production-ready distribution.
 
-## Project guide
+## Status
 
-- [`RAJOS_Project_Blueprint.md`](RAJOS_Project_Blueprint.md) is the project
-  scope, learning roadmap, safety guidance, and milestone checklist.
-- [`CLAUDE.md`](CLAUDE.md) describes the learning-first workflow expected
-  from AI assistants working in this repository.
-- [`docs/learning-notes/phase-0-environment.md`](docs/learning-notes/phase-0-environment.md)
-  records the verified development environment.
-- [`docs/learning-notes/phase-1-linux-source.md`](docs/learning-notes/phase-1-linux-source.md)
-  records the selected Linux source and configuration.
-- [`docs/learning-notes/phase-2-kernel-build.md`](docs/learning-notes/phase-2-kernel-build.md)
-  records the first kernel build.
-- [`docs/learning-notes/phase-3-qemu-boot.md`](docs/learning-notes/phase-3-qemu-boot.md)
-  records the first QEMU boot.
-- [`docs/learning-notes/phase-4-buildroot.md`](docs/learning-notes/phase-4-buildroot.md)
-  records the Buildroot image and shell boot.
-- [`docs/learning-notes/phase-5-kernel-module.md`](docs/learning-notes/phase-5-kernel-module.md)
-  records the first loadable module and QEMU test.
-- [`docs/learning-notes/phase-6-character-device.md`](docs/learning-notes/phase-6-character-device.md)
-  records the bounded character device and its user-space tests.
-- [`docs/learning-notes/phase-7-kernel-internals.md`](docs/learning-notes/phase-7-kernel-internals.md)
-  records safe process, memory, concurrency, and syscall-tracing experiments.
-- [`docs/learning-notes/phase-8-kernel-customization.md`](docs/learning-notes/phase-8-kernel-customization.md)
-  records the kernel-config export customization and QEMU before/after test.
-- [`docs/learning-notes/phase-9-arm64-cross-compilation.md`](docs/learning-notes/phase-9-arm64-cross-compilation.md)
-  records the AArch64 cross-build and QEMU `virt` boot.
-- [`docs/learning-notes/phase-10-uboot-device-tree.md`](docs/learning-notes/phase-10-uboot-device-tree.md)
-  records the U-Boot/Device Tree study and emulator-only overlay test.
-- [`docs/learning-notes/phase-11-vicharak-axon.md`](docs/learning-notes/phase-11-vicharak-axon.md)
-  records the Vicharak Axon vendor-kernel build and its revision and boot
-  limitations.
+The Phase 12 documentation and reproducibility work is complete. The short
+demo video is **not recorded**; a truthful recording outline is available
+in [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md).
 
-## Current status
+| Area | Verified result |
+| --- | --- |
+| x86_64 system | Linux 6.18.66 and Buildroot 2026.11 booted to a BusyBox shell in QEMU 8.2.2. |
+| Kernel drivers | A log-only module and bounded, mutex-protected character device were built and tested in the disposable QEMU guest. |
+| ARM64 | Linux 6.18.66 was cross-compiled and booted on QEMU's generic `virt` machine. |
+| Device Tree | A QEMU `virt` overlay disabled `gpio-keys`; the serial console and init test continued to pass. |
+| Vicharak Axon | The Linux 6.1 vendor profile built kernel, DTB, modules, and a FAT/extlinux image with a tracked IMX519 syntax patch. Compile/package only; no board boot. |
 
-**Phases 7–11 complete.** The Linux 6.18.66 Buildroot guest now includes
-`strace` and a user-space experiment that demonstrated process state,
-copy-on-write memory, and mutex-protected threads. QEMU tracing captured
-clone, mmap, wait, and futex syscalls; `/proc/interrupts` was inspected as a
-counter snapshot. Kernel ftrace/debugfs were not enabled, and no core
-scheduler or memory-management code was changed. Phase 8 enables the
-compressed kernel configuration at `/proc/config.gz`; QEMU confirmed the
-file was absent before the change and accessible afterward. The v6.18.66
-kernel was cross-compiled for AArch64 and booted under QEMU's `virt` machine.
-Phase 10 traced QEMU's GPIO key from its Device Tree node to the Linux
-`gpio-keys` driver and verified a `status = "disabled"` overlay using
-baseline and modified QEMU boots. The PL011 console and ARM64 init test
-continued to work. No physical-board testing has been done.
+The Axon DTS says `VO.2`, while current vendor downloads include V0.3
+hardware files. No physical board revision was verified. No physical board
+was flashed or tested.
 
-Phase 11 selected Vicharak Axon (RK3588) and reproduced the vendor's Linux
-6.1 `rk3588_axon.mk` profile with Clang 17.0.3. The Image, Axon DTB, module
-archive, and FAT16/extlinux boot partition were verified. A tracked,
-minimal IMX519 case-scope patch was needed because the pinned, unmodified
-vendor source does not compile with its selected Clang toolchain. The DTS
-model labels the Linux target `VO.2`, while current official downloads also
-publish V0.3 files; no physical board revision was verified. This is
-compile-and-package evidence only: no QEMU Axon boot, U-Boot build, flashing,
-or physical-board test was performed. See
-`docs/learning-notes/phase-11-vicharak-axon.md` and
-`logs/vicharak-axon-kernel-build.log`.
+## Quick start
 
-## Learning and safety principles
+The primary reproducible path is an Ubuntu 24.04 / WSL2 Buildroot build and
+QEMU boot. Follow [`docs/BUILD_AND_BOOT.md`](docs/BUILD_AND_BOOT.md) for
+dependencies, pinned source, toolchain, build commands, and test steps.
 
-- Work in small, explainable steps; understand changes before applying them.
-- Start with QEMU rather than modifying the host's production kernel.
-- Test against the exact kernel and tool versions being documented.
-- Do not access arbitrary physical memory or hardware registers in
-  educational drivers.
-- Do not flash a board without confirming its exact revision and documented
-  recovery procedure.
-- Distinguish observed test results from expected results, and state hardware
-  limitations honestly.
+With the Buildroot output already built:
 
-## Planned milestones
-
-1. Confirm the development environment and initialize the project workflow.
-2. Select and record a Linux source version and inspect its layout.
-3. Configure and compile an x86_64 kernel.
-4. Boot the kernel in QEMU and capture reproducible evidence.
-5. Build a minimal Buildroot system and boot to a shell.
-6. Develop and test a bounded, safe character-device driver.
-7. Explore kernel internals and debugging with small, safe experiments.
-8. Document kernel customization and ARM64 cross-compilation.
-9. Study U-Boot and Device Tree using a safe emulator-only experiment.
-10. Research and reproduce a build for a specifically verified Vicharak
-   board and hardware revision.
-11. Assemble the portfolio release and reproducible project guide.
-
-See the blueprint for detailed exit criteria and testing requirements.
-
-## Repository contents
-
-```text
-RAJOS/
-├── CLAUDE.md
-├── RAJOS_Project_Blueprint.md
-├── README.md
-├── .gitignore
-├── configs/
-│   ├── buildroot/
-│   │   └── rajos_x86_64_defconfig
-│   ├── kernel/
-│   │   └── x86_64_defconfig
-│   └── qemu/
-│       ├── disable-gpio-keys.dtso
-│       └── init
-├── drivers/
-│   ├── hello/
-│   │   ├── Makefile
-│   │   └── rajos_hello.c
-│   └── memdev/
-│       ├── Makefile
-│       ├── rajos_memdev.c
-│       └── rajos_memdev.h
-├── logs/
-│   ├── vicharak-axon-kernel-build.log
-│   ├── qemu-v6.18.66-buildroot-shell.log
-│   ├── qemu-v6.18.66-hello-module.log
-│   ├── qemu-v6.18.66-memdev.log
-│   ├── qemu-v6.18.66-kernel-internals.log
-│   ├── qemu-v6.18.66-ikconfig-proc.log
-│   ├── qemu-v6.18.66-arm64.log
-│   ├── qemu-v6.18.66-dt-experiment.log
-│   ├── kernel-v6.18.66-arm64-build.log
-│   ├── kernel-v6.18.66-x86_64-build.log
-│   └── qemu-v6.18.66-initramfs-boot.log
-├── scripts/
-│   ├── build-initramfs.sh
-│   ├── build-hello-module.sh
-│   ├── build-kernel-internals-demo.sh
-│   ├── build-arm64-kernel.sh
-│   ├── test-arm64-qemu.sh
-│   ├── test-qemu-dt-experiment.sh
-│   ├── build-memdev-module.sh
-│   ├── qemu-buildroot-boot.sh
-│   └── qemu-boot.sh
-├── patches/
-│   └── vicharak-axon/
-│       └── 0001-imx519-case-scope.patch
-├── tests/
-│   ├── memdev_test.c
-│   ├── kernel_internals_demo.c
-│   └── arm64_qemu_init.c
-└── docs/
-    └── learning-notes/
-        ├── phase-0-environment.md
-        ├── phase-1-linux-source.md
-        ├── phase-2-kernel-build.md
-        ├── phase-3-qemu-boot.md
-        ├── phase-4-buildroot.md
-        ├── phase-5-kernel-module.md
-        ├── phase-6-character-device.md
-        ├── phase-7-kernel-internals.md
-        ├── phase-8-kernel-customization.md
-        ├── phase-9-arm64-cross-compilation.md
-        ├── phase-10-uboot-device-tree.md
-        └── phase-11-vicharak-axon.md
+```sh
+BUILDROOT_OUTPUT="$HOME/buildroot-output/rajos-qemu-external" \
+  bash scripts/qemu-buildroot-boot.sh
 ```
 
-Generated build trees, downloaded upstream source, binaries, and
-machine-specific secrets should not be committed. Project configurations,
-scripts, tests, documentation, and verified logs should be added deliberately
-as their milestones are reached.
+The guest runs with TCG, no network device, and snapshot mode. At the serial
+login prompt, use `root` with an empty password, check `uname -r` and `id`,
+then run `poweroff`.
+
+## Architecture
+
+See the [architecture diagram](docs/ARCHITECTURE.md) for the x86_64 QEMU,
+ARM64 QEMU, and compile-only Axon paths. Detailed commands and observed
+results are linked below.
+
+## What this project demonstrates
+
+- Building Linux 6.18.66 for x86_64 and ARM64 with recorded configurations
+  and toolchains.
+- Creating and booting a minimal Buildroot/BusyBox system.
+- Implementing a log-only module and a bounded character device using
+  kernel-managed device numbers, `copy_to_user`/`copy_from_user`, and a
+  mutex.
+- Testing modules and user-space process, memory, and concurrency
+  experiments in isolated QEMU guests.
+- Tracing a QEMU peripheral from its Device Tree node to its Linux driver,
+  then applying a Device Tree overlay in the emulator.
+- Reproducing a Vicharak Axon vendor-kernel profile while documenting a
+  required compatibility patch and unresolved hardware-revision details.
+
+## Reproducibility and evidence
+
+| Guide or evidence | Purpose |
+| --- | --- |
+| [`docs/BUILD_AND_BOOT.md`](docs/BUILD_AND_BOOT.md) | End-to-end Buildroot build, QEMU boot, and optional ARM64 workflow. |
+| [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Common build, module, QEMU, and board-scope issues. |
+| [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md) | Resume-ready project description and demo recording outline. |
+| [`RAJOS_Project_Blueprint.md`](RAJOS_Project_Blueprint.md) | Scope, roadmap, safety guidance, and phase status. |
+| [`CLAUDE.md`](CLAUDE.md) | Learning-first assistant workflow. |
+| [`docs/learning-notes/`](docs/learning-notes/) | Phase-by-phase commands, concepts, results, and limitations. |
+| [`logs/`](logs/) | Sanitized build and QEMU serial evidence. |
+
+Generated kernels, module binaries, filesystem images, and downloaded
+third-party source are intentionally kept outside Git.
+
+## Safety and limitations
+
+- QEMU tests use disposable guests; the supported boot path disables
+  networking and uses `-snapshot`.
+- The ARM64 `virt` machine is not a Rockchip or Vicharak board.
+- The Axon artifact set was compiled and packaged but never booted. Verify
+  the exact board revision, vendor firmware, bootloader, and recovery
+  procedure before any hardware use.
+- Logs and compiled images are evidence of the exact recorded build only;
+  they do not prove physical-hardware compatibility.
+
+## Repository layout
+
+```text
+configs/                  Kernel, Buildroot, and QEMU configuration
+drivers/                  Safe hello and bounded character-device modules
+tests/                    User-space module and kernel-behavior tests
+scripts/                  Reproducible build and QEMU test commands
+patches/vicharak-axon/    Minimal vendor-source compatibility patch
+docs/                     Architecture, build guide, troubleshooting, notes
+logs/                     Sanitized build and QEMU evidence
+```

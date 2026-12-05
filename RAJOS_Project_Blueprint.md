@@ -790,10 +790,15 @@ Update this section as work progresses.
 -   [x] Vicharak Axon target and vendor DTS revision selected (`VO.2`);
     physical board revision remains unverified
 -   [x] Vendor Axon profile built with a tracked Clang compatibility patch
--   [ ] Portfolio documentation and demo completed
+-   [x] Portfolio README, architecture, build/boot, troubleshooting, and
+    resume-ready documentation completed
+-   [ ] Short demo video recorded
 
-**Current status:** Phase 11 complete. Ubuntu 24.04 under WSL2 is
-configured, Linux v6.18.66 is checked out and compiled, and Buildroot
+**Current status:** Phase 12 documentation and reproducibility work is
+complete; the short demo video remains unrecorded. The supported build is
+documented in `docs/BUILD_AND_BOOT.md`, with architecture and troubleshooting
+guides linked from `README.md`. Ubuntu 24.04 under WSL2 is configured,
+Linux v6.18.66 is checked out and compiled, and Buildroot
 2026.11 produced a BusyBox root filesystem with an interactive root shell.
 The `rajos_hello` module was built against that kernel, loaded and unloaded
 in QEMU, and verified through `/proc/modules` and `dmesg`. See
