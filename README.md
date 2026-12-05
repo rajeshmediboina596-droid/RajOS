@@ -39,10 +39,13 @@ verified.
   records the AArch64 cross-build and QEMU `virt` boot.
 - [`docs/learning-notes/phase-10-uboot-device-tree.md`](docs/learning-notes/phase-10-uboot-device-tree.md)
   records the U-Boot/Device Tree study and emulator-only overlay test.
+- [`docs/learning-notes/phase-11-vicharak-axon.md`](docs/learning-notes/phase-11-vicharak-axon.md)
+  records the Vicharak Axon vendor-kernel build and its revision and boot
+  limitations.
 
 ## Current status
 
-**Phases 7–10 complete.** The Linux 6.18.66 Buildroot guest now includes
+**Phases 7–11 complete.** The Linux 6.18.66 Buildroot guest now includes
 `strace` and a user-space experiment that demonstrated process state,
 copy-on-write memory, and mutex-protected threads. QEMU tracing captured
 clone, mmap, wait, and futex syscalls; `/proc/interrupts` was inspected as a
@@ -55,6 +58,18 @@ Phase 10 traced QEMU's GPIO key from its Device Tree node to the Linux
 `gpio-keys` driver and verified a `status = "disabled"` overlay using
 baseline and modified QEMU boots. The PL011 console and ARM64 init test
 continued to work. No physical-board testing has been done.
+
+Phase 11 selected Vicharak Axon (RK3588) and reproduced the vendor's Linux
+6.1 `rk3588_axon.mk` profile with Clang 17.0.3. The Image, Axon DTB, module
+archive, and FAT16/extlinux boot partition were verified. A tracked,
+minimal IMX519 case-scope patch was needed because the pinned, unmodified
+vendor source does not compile with its selected Clang toolchain. The DTS
+model labels the Linux target `VO.2`, while current official downloads also
+publish V0.3 files; no physical board revision was verified. This is
+compile-and-package evidence only: no QEMU Axon boot, U-Boot build, flashing,
+or physical-board test was performed. See
+`docs/learning-notes/phase-11-vicharak-axon.md` and
+`logs/vicharak-axon-kernel-build.log`.
 
 ## Learning and safety principles
 
@@ -110,6 +125,7 @@ RAJOS/
 │       ├── rajos_memdev.c
 │       └── rajos_memdev.h
 ├── logs/
+│   ├── vicharak-axon-kernel-build.log
 │   ├── qemu-v6.18.66-buildroot-shell.log
 │   ├── qemu-v6.18.66-hello-module.log
 │   ├── qemu-v6.18.66-memdev.log
@@ -130,6 +146,9 @@ RAJOS/
 │   ├── build-memdev-module.sh
 │   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
+├── patches/
+│   └── vicharak-axon/
+│       └── 0001-imx519-case-scope.patch
 ├── tests/
 │   ├── memdev_test.c
 │   ├── kernel_internals_demo.c
@@ -146,7 +165,8 @@ RAJOS/
         ├── phase-7-kernel-internals.md
         ├── phase-8-kernel-customization.md
         ├── phase-9-arm64-cross-compilation.md
-        └── phase-10-uboot-device-tree.md
+        ├── phase-10-uboot-device-tree.md
+        └── phase-11-vicharak-axon.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and

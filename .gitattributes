@@ -1,6 +1,7 @@
 *.md text eol=lf
 *.log text eol=lf
 *.sh text eol=lf
+patches/**/*.patch text eol=lf -whitespace
 configs/kernel/*.defconfig text eol=lf
 configs/buildroot/*.defconfig text eol=lf
 configs/qemu/init text eol=lf

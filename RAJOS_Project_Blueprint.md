@@ -787,11 +787,12 @@ Update this section as work progresses.
 -   [x] Kernel customization documented and tested
 -   [x] ARM64 cross-compilation completed
 -   [x] U-Boot and Device Tree concepts documented
--   [ ] Vicharak target board and exact revision selected
--   [ ] Vendor kernel build reproduced
+-   [x] Vicharak Axon target and vendor DTS revision selected (`VO.2`);
+    physical board revision remains unverified
+-   [x] Vendor Axon profile built with a tracked Clang compatibility patch
 -   [ ] Portfolio documentation and demo completed
 
-**Current status:** Phase 10 complete. Ubuntu 24.04 under WSL2 is
+**Current status:** Phase 11 complete. Ubuntu 24.04 under WSL2 is
 configured, Linux v6.18.66 is checked out and compiled, and Buildroot
 2026.11 produced a BusyBox root filesystem with an interactive root shell.
 The `rajos_hello` module was built against that kernel, loaded and unloaded
@@ -817,6 +818,21 @@ and modified ARM64 QEMU boots were verified; the PL011 console remained
 available. U-Boot behavior was studied from its documentation but not
 executed, and no physical hardware was tested. See
 `docs/learning-notes/phase-10-uboot-device-tree.md`.
+
+Phase 11 selected Vicharak Axon (RK3588) and the vendor's Linux 6.1
+`rk3588_axon.mk` profile at source commit
+`28ff91f0fae0a894625a58ff8f9d82fec3abd553`. The vendor build completed
+with Clang 17.0.3 after applying the tracked IMX519 case-scope patch; the
+unmodified source fails to compile at a declaration immediately following
+case labels. The resulting kernel release is `6.1.75+`, and the verified
+artifacts include the kernel Image, matching Axon DTB, 475 loadable modules,
+and a FAT16/extlinux boot partition. The DTS model string labels the software
+target `VO.2`; the same tree contains V0.3 overlays and Vicharak's current
+download page publishes V0.3 hardware files, so the revision of any physical
+board remains unverified. This phase is compile/package evidence only: no
+U-Boot build, QEMU Axon boot, physical boot, flashing, or recovery test was
+performed. See `docs/learning-notes/phase-11-vicharak-axon.md` and
+`logs/vicharak-axon-kernel-build.log`.
 
 **Guiding principle:** Learn every layer, build in small steps, test
 every change, and be able to explain the result without AI.

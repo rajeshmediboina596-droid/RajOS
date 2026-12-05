@@ -1,0 +1,46 @@
+RAJOS Phase 11 Vicharak Axon kernel build evidence
+Date: 2026-12-05
+Result: SUCCESS using the vendor Axon profile after applying the tracked
+        IMX519 case-scope compatibility patch.
+
+Vendor source
+  Repository: vicharak-in/vicharak-linux-kernel
+  Branch: 6.1
+  Commit: 28ff91f0fae0a894625a58ff8f9d82fec3abd553
+  Kernel release: 6.1.75+
+  Build-script submodule: 7d860c9806b26640e824be82656c0df9fbe69565
+  Profile: rk3588_axon.mk
+  Configuration: rockchip_linux_defconfig + rk3588_axon.config
+  Architecture: ARM64
+  Compiler: standalone Clang 17.0.3
+  Parallel jobs: 2 (memory-limited WSL host)
+
+The unmodified source failed to compile because drivers/media/i2c/imx519.c
+declared a variable directly after case labels. The tracked patch in
+patches/vicharak-axon/0001-imx519-case-scope.patch scopes that switch arm.
+The successful build included that patch; it is not an unmodified vendor
+source build. The resulting + release suffix reflects the modified tree.
+
+Artifacts (sizes in bytes; SHA-256)
+  out/arch/arm64/boot/Image
+    42328576  0f2b891d70d15de59a1937b013f817993c054c96bccf1e11c1159c2a0f559e58
+  out/arch/arm64/boot/dts/rockchip/rk3588-axon-linux.dtb
+    279117    c7b336b48c220bcdaca96827f3f11556fa1d3c556ffc4cf5e221900eb5852f3d
+  out/modules_rk3588_axon.tar.gz
+    5528501   1e54586ad5762c8d2b88ee3b8f859d8d33ee9145808bede8b02199bc0f245bce
+  out/boot-05.12.26.img
+    52428800  2adeebb5d8f5c60c61d5bca04bbbe1ea62c1d83cfb7400f0e56568971a00b91d
+
+The boot image is a FAT16 boot partition; its extlinux configuration refers
+to Image-6.1.75+ and rk3588-axon-linux.dtb. The installed module tree
+contains 475 .ko files under lib/modules/6.1.75+. The compiled DTB model
+string is "Vicharak RK3588 AXON VO.2 LINUX".
+
+The build reported 47 warning lines, primarily Kconfig override notices.
+Other warnings included an unused IMX519 variable, a vendor Mali
+kbase_mmap_min_addr pragma, and the lowercase FAT label. No compiler errors
+remained after applying the tracked patch.
+
+Validation scope: compile and artifact/package inspection only. No QEMU
+RK3588 boot, physical-board boot, U-Boot build, flashing, or recovery test
+was performed.
