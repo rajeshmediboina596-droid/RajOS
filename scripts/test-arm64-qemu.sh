@@ -2,11 +2,11 @@
 set -euo pipefail
 
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-linux_dir=${LINUX_DIR:-"$HOME/src/linux"}
 output=${ARM64_OUTPUT:-"$HOME/build-linux-arm64"}
 cross_compile=${CROSS_COMPILE:-aarch64-linux-gnu-}
 qemu=${QEMU_SYSTEM_AARCH64:-qemu-system-aarch64}
 qemu_timeout=${QEMU_TIMEOUT:-90s}
+dtb_file=${DTB_FILE:-}
 test_dir="$output/rajos-arm64-qemu-test"
 init_binary="$test_dir/init"
 init_list="$test_dir/initramfs.list"
@@ -31,6 +31,10 @@ if ! command -v "$qemu" >/dev/null 2>&1; then
     printf 'AArch64 QEMU executable not found: %s\n' "$qemu" >&2
     exit 1
 fi
+if [[ -n "$dtb_file" && ! -s "$dtb_file" ]]; then
+    printf 'Device Tree file not found: %s\n' "$dtb_file" >&2
+    exit 1
+fi
 
 mkdir -p "$test_dir" "$(dirname "$log_file")"
 "${cross_compile}gcc" -static -O2 -Wall -Wextra -Werror \
@@ -42,25 +46,34 @@ mkdir -p "$test_dir" "$(dirname "$log_file")"
 } > "$init_list"
 "$init_cpio" "$init_list" | gzip -n > "$initramfs"
 
+qemu_args=(
+    -machine virt
+    -cpu cortex-a57
+    -m 512M
+    -nic none
+    -kernel "$kernel"
+    -initrd "$initramfs"
+    -append 'console=ttyAMA0 rdinit=/init panic=1'
+    -display none
+    -monitor none
+    -serial stdio
+    -no-reboot
+)
+dtb_description="QEMU-generated"
+if [[ -n "$dtb_file" ]]; then
+    qemu_args+=(-dtb "$dtb_file")
+    dtb_description="custom override"
+fi
+
 {
     printf 'QEMU: %s\n' "$("$qemu" --version | head -n 1)"
     printf 'Machine: virt; CPU: cortex-a57; memory: 512 MiB\n'
+    printf 'Device Tree: %s\n' "$dtb_description"
     printf 'Kernel: arch/arm64/boot/Image\n'
     printf 'Initramfs: generated test initramfs\n\n'
 } > "$log_file"
 
-if ! timeout "$qemu_timeout" "$qemu" \
-    -machine virt \
-    -cpu cortex-a57 \
-    -m 512M \
-    -nic none \
-    -kernel "$kernel" \
-    -initrd "$initramfs" \
-    -append 'console=ttyAMA0 rdinit=/init panic=1' \
-    -display none \
-    -monitor none \
-    -serial stdio \
-    -no-reboot </dev/null 2>&1 |
+if ! timeout "$qemu_timeout" "$qemu" "${qemu_args[@]}" </dev/null 2>&1 |
     sed -E 's|\([^() ]+@[^() ]+\)|(builder@host)|g' >> "$log_file"; then
     cat "$log_file" >&2
     exit 1

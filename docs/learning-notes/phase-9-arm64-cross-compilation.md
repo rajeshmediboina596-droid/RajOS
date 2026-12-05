@@ -47,8 +47,7 @@ modules are not built or installed in this phase.
 Run the ARM64 kernel on QEMU's generic `virt` board:
 
 ```sh
-LINUX_DIR="$HOME/src/linux-arm64" \
-  bash scripts/test-arm64-qemu.sh
+bash scripts/test-arm64-qemu.sh
 ```
 
 The test script statically cross-compiles a small init program, packages it

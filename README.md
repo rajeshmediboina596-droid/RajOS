@@ -37,10 +37,12 @@ verified.
   records the kernel-config export customization and QEMU before/after test.
 - [`docs/learning-notes/phase-9-arm64-cross-compilation.md`](docs/learning-notes/phase-9-arm64-cross-compilation.md)
   records the AArch64 cross-build and QEMU `virt` boot.
+- [`docs/learning-notes/phase-10-uboot-device-tree.md`](docs/learning-notes/phase-10-uboot-device-tree.md)
+  records the U-Boot/Device Tree study and emulator-only overlay test.
 
 ## Current status
 
-**Phases 7–9 complete.** The Linux 6.18.66 Buildroot guest now includes
+**Phases 7–10 complete.** The Linux 6.18.66 Buildroot guest now includes
 `strace` and a user-space experiment that demonstrated process state,
 copy-on-write memory, and mutex-protected threads. QEMU tracing captured
 clone, mmap, wait, and futex syscalls; `/proc/interrupts` was inspected as a
@@ -49,7 +51,10 @@ scheduler or memory-management code was changed. Phase 8 enables the
 compressed kernel configuration at `/proc/config.gz`; QEMU confirmed the
 file was absent before the change and accessible afterward. The v6.18.66
 kernel was cross-compiled for AArch64 and booted under QEMU's `virt` machine.
-No physical-board testing has been done.
+Phase 10 traced QEMU's GPIO key from its Device Tree node to the Linux
+`gpio-keys` driver and verified a `status = "disabled"` overlay using
+baseline and modified QEMU boots. The PL011 console and ARM64 init test
+continued to work. No physical-board testing has been done.
 
 ## Learning and safety principles
 
@@ -72,10 +77,11 @@ No physical-board testing has been done.
 5. Build a minimal Buildroot system and boot to a shell.
 6. Develop and test a bounded, safe character-device driver.
 7. Explore kernel internals and debugging with small, safe experiments.
-8. Document kernel customization, ARM64 cross-compilation, and embedded
-   boot concepts.
-9. Research and reproduce a build for a specifically verified Vicharak
+8. Document kernel customization and ARM64 cross-compilation.
+9. Study U-Boot and Device Tree using a safe emulator-only experiment.
+10. Research and reproduce a build for a specifically verified Vicharak
    board and hardware revision.
+11. Assemble the portfolio release and reproducible project guide.
 
 See the blueprint for detailed exit criteria and testing requirements.
 
@@ -93,6 +99,7 @@ RAJOS/
 │   ├── kernel/
 │   │   └── x86_64_defconfig
 │   └── qemu/
+│       ├── disable-gpio-keys.dtso
 │       └── init
 ├── drivers/
 │   ├── hello/
@@ -109,6 +116,7 @@ RAJOS/
 │   ├── qemu-v6.18.66-kernel-internals.log
 │   ├── qemu-v6.18.66-ikconfig-proc.log
 │   ├── qemu-v6.18.66-arm64.log
+│   ├── qemu-v6.18.66-dt-experiment.log
 │   ├── kernel-v6.18.66-arm64-build.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
@@ -118,6 +126,7 @@ RAJOS/
 │   ├── build-kernel-internals-demo.sh
 │   ├── build-arm64-kernel.sh
 │   ├── test-arm64-qemu.sh
+│   ├── test-qemu-dt-experiment.sh
 │   ├── build-memdev-module.sh
 │   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
@@ -136,7 +145,8 @@ RAJOS/
         ├── phase-6-character-device.md
         ├── phase-7-kernel-internals.md
         ├── phase-8-kernel-customization.md
-        └── phase-9-arm64-cross-compilation.md
+        ├── phase-9-arm64-cross-compilation.md
+        └── phase-10-uboot-device-tree.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and

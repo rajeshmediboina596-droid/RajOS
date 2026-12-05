@@ -1,0 +1,17 @@
+QEMU virt Device Tree experiment: disable /gpio-keys
+Change: set status = "disabled" in a local DT overlay.
+Kernel: Linux v6.18.66 ARM64; machine virt; CPU cortex-a57; memory 512 MiB
+QEMU: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+DTC: Version: DTC 1.7.2-g52f07dcc
+Overlay: configs/qemu/disable-gpio-keys.dtso
+Baseline: gpio-keys was registered; serial init test passed.
+Device Tree: QEMU-generated
+[    0.857114] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[RAJOS] PASS: machine=aarch64 release=6.18.66
+[    0.962328] reboot: Power down
+
+Overlay: gpio-keys registration absent; serial console remained active.
+Device Tree: custom override
+[    0.261144] printk: console [ttyAMA0] enabled
+[RAJOS] PASS: machine=aarch64 release=6.18.66
+[    0.978523] reboot: Power down
