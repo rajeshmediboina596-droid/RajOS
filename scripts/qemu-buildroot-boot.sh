@@ -14,16 +14,27 @@ if [[ ! -s "$rootfs" ]]; then
     exit 1
 fi
 
-exec qemu-system-x86_64 \
-    -machine pc,accel=tcg \
-    -m 512M \
-    -smp 1 \
-    -nic none \
-    -kernel "$kernel" \
-    -drive "file=$rootfs,if=virtio,format=raw" \
-    -append 'rootwait root=/dev/vda console=ttyS0,115200' \
-    -display none \
-    -monitor none \
-    -serial stdio \
-    -snapshot \
+qemu_args=(
+    -machine pc,accel=tcg
+    -m 512M
+    -smp 1
+    -nic none
+    -kernel "$kernel"
+    -drive "file=$rootfs,if=virtio,format=raw"
+    -append 'rootwait root=/dev/vda console=ttyS0,115200'
+    -display none
+    -monitor none
+    -serial stdio
+    -snapshot
     -no-reboot
+)
+
+if [[ -n "${MODULE_DISK:-}" ]]; then
+    if [[ ! -s "$MODULE_DISK" ]]; then
+        printf 'Module disk image not found: %s\n' "$MODULE_DISK" >&2
+        exit 1
+    fi
+    qemu_args+=(-drive "file=$MODULE_DISK,if=virtio,format=raw")
+fi
+
+exec qemu-system-x86_64 "${qemu_args[@]}"

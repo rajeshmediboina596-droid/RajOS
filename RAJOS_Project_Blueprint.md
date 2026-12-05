@@ -781,7 +781,7 @@ Update this section as work progresses.
 -   [x] Kernel booted in QEMU
 -   [x] Minimal Buildroot system built
 -   [x] RAJOS shell booted
--   [ ] First kernel module loaded and tested
+-   [x] First kernel module loaded and tested
 -   [ ] Character device driver implemented and tested
 -   [ ] Kernel customization documented and tested
 -   [ ] ARM64 cross-compilation completed
@@ -790,12 +790,14 @@ Update this section as work progresses.
 -   [ ] Vendor kernel build reproduced
 -   [ ] Portfolio documentation and demo completed
 
-**Current status:** Phase 4 complete. Ubuntu 24.04 under WSL2 is
+**Current status:** Phase 5 complete. Ubuntu 24.04 under WSL2 is
 configured, Linux v6.18.66 is checked out and compiled, and Buildroot
 2026.11 produced a BusyBox root filesystem with an interactive root shell.
-QEMU booted the image with networking disabled, and the shell reported
-kernel version 6.18.66. Kernel modules, ARM64, and physical-hardware
-milestones remain incomplete.
+The `rajos_hello` module was built against that kernel, loaded and unloaded
+in QEMU, and verified through `/proc/modules` and `dmesg`. See
+`docs/learning-notes/phase-5-kernel-module.md` for the commands and evidence.
+The character device, ARM64, and physical-hardware milestones remain
+incomplete.
 
 **Guiding principle:** Learn every layer, build in small steps, test
 every change, and be able to explain the result without AI.

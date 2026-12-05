@@ -27,15 +27,18 @@ verified.
   records the first QEMU boot.
 - [`docs/learning-notes/phase-4-buildroot.md`](docs/learning-notes/phase-4-buildroot.md)
   records the Buildroot image and shell boot.
+- [`docs/learning-notes/phase-5-kernel-module.md`](docs/learning-notes/phase-5-kernel-module.md)
+  records the first loadable module and QEMU test.
 
 ## Current status
 
-**Phase 4 complete.** Buildroot 2026.11 produced a BusyBox root filesystem
-and Linux 6.18.66 kernel. QEMU booted the disk image to a root shell, where
-`uname -r` reported `6.18.66`. The kernel module, character device, ARM64
-build, and physical-hardware milestones remain unverified.
+**Phase 5 complete.** Buildroot 2026.11 produced a BusyBox root filesystem
+and Linux 6.18.66 kernel. QEMU booted the system, loaded and unloaded the
+GPL hello module, and showed both lifecycle messages in the kernel log. The
+character device, ARM64 build, and physical-hardware milestones remain
+unverified.
 
-The next step is Phase 5: build and load the first kernel module in QEMU.
+The next step is Phase 6: implement and test a bounded character device.
 
 ## Learning and safety principles
 
@@ -56,7 +59,8 @@ The next step is Phase 5: build and load the first kernel module in QEMU.
 3. Configure and compile an x86_64 kernel.
 4. Boot the kernel in QEMU and capture reproducible evidence.
 5. Build a minimal Buildroot system and boot to a shell.
-6. Develop and test a bounded, safe character-device driver.
+6. Build and test a loadable kernel module, then develop a bounded,
+   safe character-device driver.
 7. Document kernel customization, ARM64 cross-compilation, and embedded
    boot concepts.
 8. Research and reproduce a build for a specifically verified Vicharak
@@ -79,12 +83,18 @@ RAJOS/
 │   │   └── x86_64_defconfig
 │   └── qemu/
 │       └── init
+├── drivers/
+│   └── hello/
+│       ├── Makefile
+│       └── rajos_hello.c
 ├── logs/
 │   ├── qemu-v6.18.66-buildroot-shell.log
+│   ├── qemu-v6.18.66-hello-module.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
 ├── scripts/
 │   ├── build-initramfs.sh
+│   ├── build-hello-module.sh
 │   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
 └── docs/
@@ -93,7 +103,8 @@ RAJOS/
         ├── phase-1-linux-source.md
         ├── phase-2-kernel-build.md
         ├── phase-3-qemu-boot.md
-        └── phase-4-buildroot.md
+        ├── phase-4-buildroot.md
+        └── phase-5-kernel-module.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and
