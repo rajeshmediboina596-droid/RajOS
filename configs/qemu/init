@@ -4,6 +4,20 @@ set -eu
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 
+if [ -r /proc/config.gz ]; then
+    if ! zcat /proc/config.gz | grep -Fxq 'CONFIG_IKCONFIG=y'; then
+        echo "[RAJOS] ERROR: exported config is missing CONFIG_IKCONFIG=y"
+        exit 1
+    fi
+    if ! zcat /proc/config.gz | grep -Fxq 'CONFIG_IKCONFIG_PROC=y'; then
+        echo "[RAJOS] ERROR: exported config is missing CONFIG_IKCONFIG_PROC=y"
+        exit 1
+    fi
+    echo "[RAJOS] PASS: kernel config is available at /proc/config.gz"
+else
+    echo "[RAJOS] INFO: /proc/config.gz is absent in this kernel"
+fi
+
 echo "[RAJOS] initramfs reached /init"
 echo "[RAJOS] kernel version: $(uname -r)"
 echo "[RAJOS] initramfs smoke test passed"

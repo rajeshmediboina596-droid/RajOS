@@ -1,0 +1,14 @@
+Sanitized serial excerpts from the Phase 8 QEMU before/after test.
+Guest kernel: Linux 6.18.66; QEMU TCG; no network.
+
+Before: CONFIG_IKCONFIG was not enabled.
+[RAJOS] INFO: /proc/config.gz is absent in this kernel
+[RAJOS] initramfs reached /init
+[RAJOS] kernel version: 6.18.66
+[RAJOS] initramfs smoke test passed
+
+After: CONFIG_IKCONFIG=y and CONFIG_IKCONFIG_PROC=y.
+[RAJOS] PASS: kernel config is available at /proc/config.gz
+[RAJOS] initramfs reached /init
+[RAJOS] kernel version: 6.18.66
+[RAJOS] initramfs smoke test passed

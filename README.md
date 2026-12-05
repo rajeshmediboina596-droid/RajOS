@@ -33,16 +33,20 @@ verified.
   records the bounded character device and its user-space tests.
 - [`docs/learning-notes/phase-7-kernel-internals.md`](docs/learning-notes/phase-7-kernel-internals.md)
   records safe process, memory, concurrency, and syscall-tracing experiments.
+- [`docs/learning-notes/phase-8-kernel-customization.md`](docs/learning-notes/phase-8-kernel-customization.md)
+  records the kernel-config export customization and QEMU before/after test.
 
 ## Current status
 
-**Phase 7 complete.** The Linux 6.18.66 Buildroot guest now includes
+**Phases 7 and 8 complete.** The Linux 6.18.66 Buildroot guest now includes
 `strace` and a user-space experiment that demonstrated process state,
 copy-on-write memory, and mutex-protected threads. QEMU tracing captured
 clone, mmap, wait, and futex syscalls; `/proc/interrupts` was inspected as a
 counter snapshot. Kernel ftrace/debugfs were not enabled, and no core
-scheduler or memory-management code was changed. ARM64 and physical-hardware
-milestones remain unverified.
+scheduler or memory-management code was changed. Phase 8 enables the
+compressed kernel configuration at `/proc/config.gz`; QEMU confirmed the
+file was absent before the change and accessible afterward. ARM64 and
+physical-hardware milestones remain unverified.
 
 ## Learning and safety principles
 
@@ -100,6 +104,7 @@ RAJOS/
 │   ├── qemu-v6.18.66-hello-module.log
 │   ├── qemu-v6.18.66-memdev.log
 │   ├── qemu-v6.18.66-kernel-internals.log
+│   ├── qemu-v6.18.66-ikconfig-proc.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
 ├── scripts/
@@ -121,7 +126,8 @@ RAJOS/
         ├── phase-4-buildroot.md
         ├── phase-5-kernel-module.md
         ├── phase-6-character-device.md
-        └── phase-7-kernel-internals.md
+        ├── phase-7-kernel-internals.md
+        └── phase-8-kernel-customization.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and
