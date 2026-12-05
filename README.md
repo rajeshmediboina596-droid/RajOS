@@ -29,16 +29,17 @@ verified.
   records the Buildroot image and shell boot.
 - [`docs/learning-notes/phase-5-kernel-module.md`](docs/learning-notes/phase-5-kernel-module.md)
   records the first loadable module and QEMU test.
+- [`docs/learning-notes/phase-6-character-device.md`](docs/learning-notes/phase-6-character-device.md)
+  records the bounded character device and its user-space tests.
 
 ## Current status
 
-**Phase 5 complete.** Buildroot 2026.11 produced a BusyBox root filesystem
-and Linux 6.18.66 kernel. QEMU booted the system, loaded and unloaded the
-GPL hello module, and showed both lifecycle messages in the kernel log. The
-character device, ARM64 build, and physical-hardware milestones remain
-unverified.
+**Phase 6 complete.** The Linux 6.18.66 Buildroot system now includes a
+tested, bounded in-memory character device. Its QEMU test verified
+read/write behavior, error handling, capacity limits, and device-node
+cleanup. ARM64 and physical-hardware milestones remain unverified.
 
-The next step is Phase 6: implement and test a bounded character device.
+The next step is Phase 7: explore kernel internals and debugging.
 
 ## Learning and safety principles
 
@@ -59,11 +60,11 @@ The next step is Phase 6: implement and test a bounded character device.
 3. Configure and compile an x86_64 kernel.
 4. Boot the kernel in QEMU and capture reproducible evidence.
 5. Build a minimal Buildroot system and boot to a shell.
-6. Build and test a loadable kernel module, then develop a bounded,
-   safe character-device driver.
-7. Document kernel customization, ARM64 cross-compilation, and embedded
+6. Develop and test a bounded, safe character-device driver.
+7. Explore kernel internals and debugging with small, safe experiments.
+8. Document kernel customization, ARM64 cross-compilation, and embedded
    boot concepts.
-8. Research and reproduce a build for a specifically verified Vicharak
+9. Research and reproduce a build for a specifically verified Vicharak
    board and hardware revision.
 
 See the blueprint for detailed exit criteria and testing requirements.
@@ -84,19 +85,27 @@ RAJOS/
 │   └── qemu/
 │       └── init
 ├── drivers/
-│   └── hello/
+│   ├── hello/
+│   │   ├── Makefile
+│   │   └── rajos_hello.c
+│   └── memdev/
 │       ├── Makefile
-│       └── rajos_hello.c
+│       ├── rajos_memdev.c
+│       └── rajos_memdev.h
 ├── logs/
 │   ├── qemu-v6.18.66-buildroot-shell.log
 │   ├── qemu-v6.18.66-hello-module.log
+│   ├── qemu-v6.18.66-memdev.log
 │   ├── kernel-v6.18.66-x86_64-build.log
 │   └── qemu-v6.18.66-initramfs-boot.log
 ├── scripts/
 │   ├── build-initramfs.sh
 │   ├── build-hello-module.sh
+│   ├── build-memdev-module.sh
 │   ├── qemu-buildroot-boot.sh
 │   └── qemu-boot.sh
+├── tests/
+│   └── memdev_test.c
 └── docs/
     └── learning-notes/
         ├── phase-0-environment.md
@@ -104,7 +113,8 @@ RAJOS/
         ├── phase-2-kernel-build.md
         ├── phase-3-qemu-boot.md
         ├── phase-4-buildroot.md
-        └── phase-5-kernel-module.md
+        ├── phase-5-kernel-module.md
+        └── phase-6-character-device.md
 ```
 
 Generated build trees, downloaded upstream source, binaries, and
